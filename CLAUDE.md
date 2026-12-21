@@ -8,7 +8,7 @@ TODO: one paragraph. Who it is for, what it does, and what is out of scope.
 
 ## Where we are
 
-- **Done:** nothing yet. The repo is a fresh copy of the Data X You web template.
+- **Done:** nothing yet. The repo is a fresh copy of the Inventur Labs web template.
 - **Next:** Phase 0 in `docs/03-PHASE-PLAN.md`.
 
 ## The docs are the contract
@@ -55,6 +55,6 @@ User-facing copy never uses em dashes (owner preference). Use a period, comma or
 
 ## Services and decisions
 
-- GitHub: `Data-X-You/TODO`. Vercel project: TODO. Domain: TODO.
+- GitHub: `Inventur-Labs/TODO`. Vercel project: TODO. Domain: TODO.
 - Supabase project refs: dev `TODO`, prod `TODO`. `.env.local` points at dev.
 - Things only the owner can do: TODO (domain and DNS, paid accounts, legal pages, anything customer-facing that needs their voice).
