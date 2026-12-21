@@ -1,0 +1,31 @@
+# Dependency updates (Inventur Labs standard, section 9).
+# Security updates also need "Dependabot security updates" turned on in the
+# repository's Settings > Code security.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore(deps)
+    ignore:
+      # Small updates only. A major version can change how a library works,
+      # so we take majors as planned upgrades, tested on their own branch.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci(deps)
