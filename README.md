@@ -1,6 +1,6 @@
 # template-web
 
-Data X You starter for a website or web app: Next.js (App Router), TypeScript, Tailwind CSS and Supabase, deployed on Vercel.
+Inventur Labs starter for a website or web app: Next.js (App Router), TypeScript, Tailwind CSS and Supabase, deployed on Vercel.
 
 It carries the conventions our projects share: docs as the project contract, row-level security with a test for every table, configuration that fails loudly, no em dashes in customer-facing copy, and no AI attribution in git.
 

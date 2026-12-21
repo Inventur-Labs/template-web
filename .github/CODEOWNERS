@@ -1,9 +1,9 @@
 # Everyone reviews everything
-* @Data-X-You/developers
+* @henryav21
 
 # Infrastructure, config and the database need admin review
-.github/ @Data-X-You/admins
-package.json @Data-X-You/admins
-pnpm-workspace.yaml @Data-X-You/admins
-next.config.ts @Data-X-You/admins
-supabase/ @Data-X-You/admins
+.github/ @henryav21
+package.json @henryav21
+pnpm-workspace.yaml @henryav21
+next.config.ts @henryav21
+supabase/ @henryav21
