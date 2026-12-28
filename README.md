@@ -89,14 +89,27 @@ UI components: `components.json` is set up for shadcn/ui, so `pnpm dlx shadcn@la
 
 Copy `.env.example` to `.env.local`. On Vercel, set them under **Project Settings > Environment Variables**, or pull them locally with `vercel env pull .env.local`.
 
-| Variable                               | Required            | What it is                                                                        |
-| -------------------------------------- | ------------------- | --------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`             | Yes                 | Supabase project URL                                                              |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes                 | Publishable key (`sb_publishable_...`). Public by design; RLS does the protecting |
-| `SUPABASE_SECRET_KEY`                  | Only for admin code | Secret key (`sb_secret_...`). Server only. Bypasses RLS                           |
-| `NEXT_PUBLIC_SITE_URL`                 | Yes                 | Canonical address, no trailing slash. Used for metadata, robots and the sitemap   |
+| Variable                                            | Required            | What it is                                                                        |
+| --------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`                          | Yes                 | Supabase project URL                                                              |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`              | Yes                 | Publishable key (`sb_publishable_...`). Public by design; RLS does the protecting |
+| `SUPABASE_SECRET_KEY`                               | Only for admin code | Secret key (`sb_secret_...`). Server only. Bypasses RLS                           |
+| `NEXT_PUBLIC_SITE_URL`                              | Yes                 | Canonical address, no trailing slash. Used for metadata, robots and the sitemap   |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID`                     | No                  | GA4 measurement ID (`G-...`). Blank turns analytics off                           |
+| `NEXT_PUBLIC_SENTRY_DSN`                            | No                  | Sentry address for error reports. Blank turns reporting off                       |
+| `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` | No                  | Upload source maps during the build. The token is a secret                        |
 
 Use the new Supabase API keys. Leave the legacy `anon` and `service_role` keys disabled.
+
+## Analytics and monitoring
+
+Every project uses the same tools (ADR-002 in `docs/02-ARCHITECTURE.md`). Each one is off until its values are set.
+
+### Setup
+
+1. **Google Analytics:** create a GA4 property for the product with a Web data stream. Put its measurement ID in `NEXT_PUBLIC_GA_MEASUREMENT_ID`, for Production only. Page views are automatic; send other events with `track()` from `src/lib/analytics.ts`, using the names listed there.
+2. **Sentry:** create a Next.js project. Set `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` (marked Sensitive) in Vercel. What is sent is decided in `src/lib/monitoring.ts`.
+3. **UptimeRobot:** add an HTTP(s) monitor for `https://<domain>/api/health`. It answers 200 when the site and Supabase both work, and 503 when Supabase does not.
 
 ## Database
 

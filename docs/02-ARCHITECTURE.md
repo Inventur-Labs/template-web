@@ -27,6 +27,14 @@ Number them and never reuse a number. When a decision is reversed, mark the old 
 - **Why:** TODO
 - **Consequences:** every table needs RLS, grants, policies and a policy test in the same pull request.
 
+### ADR-002: The same analytics and monitoring in every project
+
+- **Decision:** Google Analytics 4 for traffic and conversions, Sentry for errors, UptimeRobot for uptime. PostHog is added only to products with accounts, when there are funnels or retention to measure.
+- **Why:** one set of tools and one set of event names across every Inventur Labs project, so reports compare and nobody has to learn a new setup.
+- **Optional on purpose:** these are the one exception to "no fallbacks". A blank value means the tool is off, so a new project, a preview and a developer's machine send nothing. Never make the app depend on them.
+- **Privacy:** Sentry reports carry the error and where it happened, never cookies, headers, addresses or what someone typed. Analytics events never carry names, emails, phone numbers or health details.
+- **Consequences:** turning a tool on in a project means updating its privacy policy first.
+
 ## 4. Data model
 
 TODO: tables, what each one is for, and who can read or write it.

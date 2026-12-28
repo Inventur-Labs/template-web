@@ -21,6 +21,7 @@ Read `docs/` before proposing changes. `docs/00-README.md` is the map. The ADRs 
 - `src/lib/site.ts`: business facts (name, contact, description). One source for every page and the structured data.
 - `src/lib/env.ts`: environment values. `src/lib/supabase/`: browser, server, admin and session clients.
 - `src/proxy.ts`: Supabase session refresh (Next.js 16 renamed middleware to proxy).
+- `src/lib/analytics.ts` (Google Analytics, `track()`), `src/lib/monitoring.ts` (what Sentry may collect), `src/app/api/health/` (UptimeRobot).
 - `supabase/migrations/`, `supabase/tests/`: schema and access-rule tests.
 - `scripts/`: repo checks. Keep scripts as files here rather than long inline commands.
 
@@ -47,6 +48,7 @@ Never add AI attribution anywhere. No Co-Authored-By trailers, no "Generated wit
 ## Environment and secrets
 
 - Environment values have no fallbacks by design (`src/lib/env.ts`). Missing configuration must fail loudly; never add a default to make an error go away.
+- The one exception is analytics and error reporting (ADR-002): blank means off. Never send names, emails, health details or typed text to either.
 - Only the publishable key reaches the browser. The secret key is used only in `src/lib/supabase/admin.ts`, which imports `server-only`. Never print or commit a secret.
 
 ## Copy

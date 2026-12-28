@@ -9,6 +9,8 @@ Each phase ends with something the owner can see and use.
 - [ ] Repo created from the template; placeholders renamed
 - [ ] Supabase dev project created and linked; first migration pushed
 - [ ] Vercel project connected; environment variables set
+- [ ] GA4 property and Sentry project created and their values set (README, Analytics and monitoring)
+- [ ] UptimeRobot monitor added
 - [ ] CI green on `main`; branch protection on
 
 ### Acceptance criteria
