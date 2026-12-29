@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 
+import { GoogleAnalytics } from '@/components/google-analytics';
 import { siteUrl } from '@/lib/env';
 import { site } from '@/lib/site';
 
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

@@ -39,7 +39,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      health_check: { Args: never; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
