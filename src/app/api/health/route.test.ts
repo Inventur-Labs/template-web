@@ -15,19 +15,34 @@ describe('GET /api/health', () => {
     vi.restoreAllMocks();
   });
 
-  it('answers 200 when Supabase does', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(new Response('{}'));
+  it('answers 200 when the database does', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(Response.json(true));
     vi.stubGlobal('fetch', fetchMock);
 
     const response = await GET();
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ status: 'ok' });
-    expect(fetchMock.mock.calls[0]?.[0]).toBe('https://example.supabase.co/auth/v1/health');
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      'https://example.supabase.co/rest/v1/rpc/health_check',
+    );
+    expect(fetchMock.mock.calls[0]?.[1]).toMatchObject({ method: 'POST', cache: 'no-store' });
   });
 
-  it('answers 503 when Supabase reports an error', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 500 })));
+  it('answers 503 when Supabase cannot reach the database', async () => {
+    const answer = Response.json({ code: 'PGRST001' }, { status: 503 });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(answer));
+    expect((await GET()).status).toBe(503);
+  });
+
+  it('answers 503 when the migration has not been pushed', async () => {
+    const answer = Response.json({ code: 'PGRST202' }, { status: 404 });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(answer));
+    expect((await GET()).status).toBe(503);
+  });
+
+  it('answers 503 when something other than the database answers', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('<html></html>')));
     expect((await GET()).status).toBe(503);
   });
 

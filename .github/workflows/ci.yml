@@ -54,6 +54,30 @@ jobs:
         run: supabase start -x studio,imgproxy
       - name: Access-rule tests (supabase/tests)
         run: node scripts/test-db.mjs
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Start the website on this database
+        run: |
+          eval "$(supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY)=')"
+          export NEXT_PUBLIC_SUPABASE_URL="$API_URL"
+          export NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$PUBLISHABLE_KEY"
+          export NEXT_PUBLIC_SITE_URL=http://localhost:3000
+          nohup pnpm dev > /tmp/website.log 2>&1 &
+      - name: The website's health check answers
+        run: curl --fail --silent --show-error --retry 10 --retry-delay 3 --retry-all-errors http://localhost:3000/api/health
+      - name: The website's health check notices a stopped database
+        run: |
+          docker stop "$(docker ps --quiet --filter name=supabase_db)"
+          code=$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:3000/api/health)
+          echo "Answered $code"
+          test "$code" = 503
+      - name: Show the website's log
+        if: failure()
+        run: tail -n 60 /tmp/website.log
 
   commits:
     name: Commit messages

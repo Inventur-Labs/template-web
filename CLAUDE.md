@@ -21,7 +21,7 @@ Read `docs/` before proposing changes. `docs/00-README.md` is the map. The ADRs 
 - `src/lib/site.ts`: business facts (name, contact, description). One source for every page and the structured data.
 - `src/lib/env.ts`: environment values. `src/lib/supabase/`: browser, server, admin and session clients.
 - `src/proxy.ts`: Supabase session refresh (Next.js 16 renamed middleware to proxy).
-- `src/lib/analytics.ts` (Google Analytics, `track()`), `src/lib/monitoring.ts` (what Sentry may collect), `src/app/api/health/` (UptimeRobot).
+- `src/lib/analytics.ts` (Google Analytics, `track()`, which addresses Google may see), `src/lib/monitoring.ts` (what Sentry may collect), `src/app/api/health/` (UptimeRobot; asks the database through `health_check()`).
 - `supabase/migrations/`, `supabase/tests/`: schema and access-rule tests.
 - `scripts/`: repo checks. Keep scripts as files here rather than long inline commands.
 

@@ -107,9 +107,9 @@ Every project uses the same tools (ADR-002 in `docs/02-ARCHITECTURE.md`). Each o
 
 ### Setup
 
-1. **Google Analytics:** create a GA4 property for the product with a Web data stream. Put its measurement ID in `NEXT_PUBLIC_GA_MEASUREMENT_ID`, for Production only. Google records full page addresses, so in the data stream open **Redact data** and list any query parameters that could hold personal information. Page views are automatic; send other events with `track()` from `src/lib/analytics.ts`, using the names listed there. Settle the consent question in `docs/04-OPEN-QUESTIONS.md` before you switch it on.
+1. **Google Analytics:** create a GA4 property for the product with a Web data stream. Put its measurement ID in `NEXT_PUBLIC_GA_MEASUREMENT_ID`, for Production only. In the data stream, open the **Enhanced measurement** settings and turn off **Page changes based on browser history events** (under Page views, advanced settings), **Site search**, **Form interactions** and **File downloads**. The site counts its own page views, without the query string, and these four would count them twice or send addresses and searches past that. Send other events with `track()` from `src/lib/analytics.ts`, using the names listed there. Settle the consent question in `docs/04-OPEN-QUESTIONS.md` before you switch it on.
 2. **Sentry:** create a Next.js project. Set `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` (marked Sensitive) in Vercel. What is sent is decided in `src/lib/monitoring.ts`.
-3. **UptimeRobot:** add an HTTP(s) monitor for `https://<domain>/api/health`. It answers 200 when the site and Supabase both work, and 503 when Supabase does not. It does not open a page, so add a second monitor for the home page.
+3. **UptimeRobot:** add an HTTP(s) monitor for `https://<domain>/api/health`. It answers 200 when the site and the database both work, and 503 when the database does not. It calls `health_check()` in the database, so push the migrations first. It does not open a page, so add a second monitor for the home page.
 
 ## Database
 
