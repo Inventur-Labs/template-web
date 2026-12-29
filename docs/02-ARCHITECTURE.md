@@ -32,7 +32,7 @@ Number them and never reuse a number. When a decision is reversed, mark the old 
 - **Decision:** Google Analytics 4 for traffic and conversions, Sentry for errors, UptimeRobot for uptime. PostHog is added only to products with accounts, when there are funnels or retention to measure.
 - **Why:** one set of tools and one set of event names across every Inventur Labs project, so reports compare and nobody has to learn a new setup.
 - **Optional on purpose:** these are the one exception to "no fallbacks". A blank value means the tool is off, so a new project, a preview and a developer's machine send nothing. Never make the app depend on them.
-- **Privacy:** Sentry reports carry the error and where it happened, never cookies, headers, addresses or what someone typed. Analytics events never carry names, emails, phone numbers or health details.
+- **Privacy:** Sentry reports carry the error and where it happened, never cookies, headers, addresses or what someone typed. Analytics events never carry names, emails, phone numbers or health details, and the website sends page addresses and referrers without their query string. Only campaign tags (`utm_*` and Google's ad click ids) stay, because without them Google cannot tell which campaign brought a visitor.
 - **Consequences:** turning a tool on in a project means updating its privacy policy first.
 
 ## 4. Data model

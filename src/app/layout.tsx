@@ -1,8 +1,7 @@
-import { GoogleAnalytics } from '@next/third-parties/google';
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 
-import { gaMeasurementId } from '@/lib/analytics';
+import { GoogleAnalytics } from '@/components/google-analytics';
 import { siteUrl } from '@/lib/env';
 import { site } from '@/lib/site';
 
@@ -21,8 +20,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <Analytics />
+        <GoogleAnalytics />
       </body>
-      {gaMeasurementId ? <GoogleAnalytics gaId={gaMeasurementId} /> : null}
     </html>
   );
 }

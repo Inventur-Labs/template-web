@@ -10,6 +10,7 @@ Each phase ends with something the owner can see and use.
 - [ ] Supabase dev project created and linked; first migration pushed
 - [ ] Vercel project connected; environment variables set
 - [ ] GA4 property and Sentry project created and their values set (README, Analytics and monitoring)
+- [ ] The four Enhanced measurement options in the README turned off in GA4
 - [ ] UptimeRobot monitor added
 - [ ] CI green on `main`; branch protection on
 
