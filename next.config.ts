@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Do not write tooling instruction files into the repository. CLAUDE.md is hand-written.
   agentRules: false,
+  experimental: { agentUpgrade: false },
 
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
