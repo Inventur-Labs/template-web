@@ -44,6 +44,10 @@ jobs:
     name: Migrations and access rules
     runs-on: ubuntu-latest
     steps:
+      # Supabase needs ports 54320 to 54329. GitHub's machine can hand one of them to a download that
+      # is still running, and then the database can't start. This keeps them free.
+      - name: Keep the database's ports free
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - uses: actions/checkout@v7
       - uses: supabase/setup-cli@v3
         with:
